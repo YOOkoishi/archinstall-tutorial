@@ -1,36 +1,44 @@
 ---
-title: Welcome to Starlight
-description: Get started building your docs site with Starlight.
+title: Arch Linux & Windows 双系统安装教程
+description: 详细的 Arch Linux 与 Windows 双系统安装指南
 template: splash
 hero:
-  tagline: Congrats on setting up a new Starlight project!
+  tagline: 从零开始，轻松搭建 Arch Linux 与 Windows 双系统！
   image:
     file: ../../assets/houston.webp
   actions:
-    - text: Example Guide
-      link: /guides/example/
+    - text: 开始安装
+      link: /intro/
       icon: right-arrow
-    - text: Read the Starlight docs
-      link: https://starlight.astro.build
-      icon: external
+    - text: 查看准备工作
+      link: /preparation/
+      icon: setting
       variant: minimal
 ---
 
 import { Card, CardGrid } from '@astrojs/starlight/components';
 
-## Next steps
+## 为什么选择这个教程？
 
 <CardGrid stagger>
-	<Card title="Update content" icon="pencil">
-		Edit `src/content/docs/index.mdx` to see this page change.
+	<Card title="详细步骤" icon="list-format">
+		每个安装步骤都有详细说明，适合初学者跟随操作。
 	</Card>
-	<Card title="Add new content" icon="add-document">
-		Add Markdown or MDX files to `src/content/docs` to create new pages.
+	<Card title="双系统兼容" icon="puzzle">
+		专门针对 Windows 与 Arch Linux 双系统配置优化。
 	</Card>
-	<Card title="Configure your site" icon="setting">
-		Edit your `sidebar` and other config in `astro.config.mjs`.
+	<Card title="故障排除" icon="warning">
+		包含常见问题解决方案，让你安装无忧。
 	</Card>
-	<Card title="Read the docs" icon="open-book">
-		Learn more in [the Starlight Docs](https://starlight.astro.build/).
+	<Card title="持续更新" icon="rocket">
+		根据最新版本 Arch Linux 持续更新教程内容。
 	</Card>
 </CardGrid>
+
+## 安装流程概览
+
+1. **准备阶段** - 了解系统要求，准备安装介质
+2. **系统设置** - BIOS/UEFI 配置，磁盘分区
+3. **基础安装** - 安装 Arch Linux 基本系统
+4. **系统配置** - 配置用户、网络和引导程序
+5. **后续优化** - 安装桌面环境和常用软件
