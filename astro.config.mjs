@@ -10,6 +10,10 @@ export default defineConfig({
             plugins: [starlightThemeRapide()],
             title: 'Arch Linux & Windows 双系统安装教程',
             social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/withastro/starlight' }],
+            customCss: [
+                // 添加自定义 CSS
+                './src/styles/custom.css',
+            ],
             sidebar: [
                 {
                     label: '开始',
