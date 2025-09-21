@@ -1,7 +1,7 @@
 /* Dark mode colors. */
 :root {
 	--sl-color-accent-low: #131e4f;
-	--sl-color-accent: #3447ff;
+	--sl-color-accent: #62b6e0;
 	--sl-color-accent-high: #b3c7ff;
 	--sl-color-white: #ffffff;
 	--sl-color-gray-1: #eceef2;
@@ -15,7 +15,7 @@
 /* Light mode colors. */
 :root[data-theme='light'] {
 	--sl-color-accent-low: #c7d6ff;
-	--sl-color-accent: #364bff;
+	--sl-color-accent: #2e9ed6;
 	--sl-color-accent-high: #182775;
 	--sl-color-white: #17181c;
 	--sl-color-gray-1: #24272f;
