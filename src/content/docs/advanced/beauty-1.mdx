@@ -1,0 +1,275 @@
+---
+title: archlinux 系统美化（布局篇）
+description: archlinux 系统美化（布局篇）
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+
+
+> ### 🌺 爱美之心，人皆有之
+>
+> 美化这个话题是永恒的。有些人用 Linux 的原因就是一开始被美化后桌面的截图惊艳到了
+>
+> 这一小节将会介绍如何对 KDE 桌面环境进行美化。受限于篇幅，本小节分为上下篇
+>
+> 从本章开始，过程将不会讲述的特别细节，根据界面提示操作即可
+
+需要说明的是，不要过度美化！过度美化可能导致系统稳定性和性能下降等后果。
+
+当然，尊重用户的个人选择，这也是 arch 之道。
+
+本节介绍的步骤建议按顺序进行，**您可以选择在任何一步收手**，因为剩下的步骤可能显得多余，甚至可能适得其反。
+
+同时，本小节将介绍两种桌面布局方式 —— 一种是传统的类似 Windows 的菜单栏布局，另一种是类似 macOS 的 Dock 栏布局。
+
+:::tip[提示]
+
+若使用虚拟机，请不要过度美化！否则会降低性能甚至卡死。
+
+:::
+
+## 0. 换一张漂亮的壁纸
+
+1. 在桌面右键 > 选择 `配置桌面和壁纸...`
+
+2. 在设置窗口：
+
+   - 选择 `添加图片` > 选择你想要的图片
+   - 选择刚才添加的图片 > 点击 `应用`
+
+   ![wallpaper](/guide/advanced/beauty/wallpaper.png)
+
+   :::tip[提示]
+
+   `壁纸类型` 可更改为：
+
+   - `幻灯片` —— 若希望壁纸能够定时轮换
+   - `每日一图` > 将 `提供` 改为喜欢的来源（如 `必应`，这将和 [必应](https://cn.bing.com) 的背景图片保持一致）
+
+   :::
+
+## 1. 更改用户头像
+
+打开 `系统设置` > 点击侧栏 `用户` > 点击头像即可更改：
+
+![avatar](/guide/advanced/beauty/avatar.png)
+
+## 2. 确认显示特效混合器（混成器、合成器）状态
+
+1. 打开 `系统设置` > 点击侧栏 `显卡与显示器` > `显示特效合成器`
+
+2. 确认显示特效合成器运行状态：
+
+   ![mixer](/guide/advanced/beauty/mixer.png)
+
+## 3. 修改桌面布局
+
+桌面布局之前，需要了解一些基本的概念：
+
+- KDE 桌面中无论是菜单栏还是顶栏，本质上都是**面板**
+- 面板上的元素（如托盘图标、数字时钟、网速显示、开始菜单图标）等都是**小组件**
+- 小组件可以放置在面板里，也可以独立存在
+
+更改桌面布局，本质上就是**调整面板和小组件的位置以及样式**。
+
+### 3-0. 安装常用小组件
+
+#### Weather Widget
+
+天气插件。相比 KDE 自带的天气插件显示信息更加详细，也不会经常刷新不出天气信息。
+
+安装 [Weather Widget](https://aur.archlinux.org/packages/plasma-applets-weather-widget-2)<sup>aur</sup>：
+
+<Tabs>
+<TabItem label="aur">
+
+```bash
+yay -S plasma-applets-weather-widget-2 qt6-5compat qt6-declarative # 必须安装
+
+```
+</TabItem>
+<TabItem label="aur (git)">
+
+```bash
+yay -S plasma6-applets-weather-widget-3-git qt6-5compat qt6-declarative # 必须安装
+
+```
+</TabItem>
+</Tabs>
+
+![weather-widget](/guide/advanced/beauty/weather-widget.png)
+
+#### Split Digital Clock
+
+放置在桌面的数字时钟。简单配置后可以很好看。
+
+1. 在桌面右键 > 点击 `添加部件`：
+
+   ![split-digital-clock-1](/guide/advanced/beauty/split-digital-clock-1.png)
+
+2. 点击 `获取新部件...` > `下载新 Plasma 部件`：
+
+   ![split-digital-clock-2](/guide/advanced/beauty/split-digital-clock-2.png)
+
+3. 搜索小部件名 `Split Digital Clock` > 点击 `安装`：
+
+   ![split-digital-clock-3](/guide/advanced/beauty/split-digital-clock-3.png)
+
+#### Avalon Menu
+
+程序启动器（开始菜单）。相比 KDE 自带的程序启动器更加简洁大方。
+
+同上，搜索小部件名 `Avalon Menu` > 点击 `安装`：
+
+![avalon-menu](/guide/advanced/beauty/avalon-menu.png)
+
+#### Netspeed Widget
+
+安装 [Netspeed Widget](https://aur.archlinux.org/packages/plasma5-applets-netspeed/)<sup>aur</sup>：
+
+```bash
+yay -S plasma5-applets-netspeed
+```
+
+![netspeed-widget](/guide/advanced/beauty/netspeed-widget.png)
+
+:::tip[提示]
+
+其它小部件根据喜好自行安装即可。常用的还有：
+
+- [Simple System Monitor](https://github.com/dhabyx/plasma-simpleMonitor) —— 系统信息
+
+:::
+
+### 3-1. 菜单栏布局
+
+KDE 默认即菜单栏布局。只需调整一下小部件的位置和样式即可。
+
+1. 右键菜单栏 > 点击 `编辑面板...`：
+
+   ![menu-bar-layout-1](/guide/advanced/beauty/menu-bar-layout-1.png)
+
+2. 点击 `添加部件...` > 将 `Avalon Menu` 拖放至菜单栏左侧：
+
+   ![menu-bar-layout-2](/guide/advanced/beauty/menu-bar-layout-2.png)
+
+   ![menu-bar-layout-3](/guide/advanced/beauty/menu-bar-layout-3.png)
+
+3. 再次 `编辑面板...` > 将光标移动悬停在原来的程序启动器上 > 点击 `移除`：
+
+   ![menu-bar-layout-4](/guide/advanced/beauty/menu-bar-layout-4.png)
+
+4. 类似的，将 `Netspeed Widget` 和 `Weather Widget` 拖放至合适位置：
+
+   ![menu-bar-layout-5](/guide/advanced/beauty/menu-bar-layout-5.png)
+
+   :::tip[提示]
+
+   您可能需要调整 `面板高度` 以使得小组件显示符合期望。
+
+   :::
+
+5. 再次 `编辑面板...` > 将光标移动悬停在 `Weather Widget` 上 > 点击 `配置`
+
+6. 将默认的两个城市删掉：
+
+   ![menu-bar-layout-6](/guide/advanced/beauty/menu-bar-layout-6.png)
+
+7. 进入 [OpenWeather](https://openweathermap.org/) 网站 > 搜索需要显示的城市 > 将网址复制下来：
+
+   ![menu-bar-layout-7](/guide/advanced/beauty/menu-bar-layout-7.png)
+
+8. 点击 `＋ OWM` > 将复制的网址和城市名称填入 > 点击 `确定` > `应用`：
+
+   ![menu-bar-layout-8](/guide/advanced/beauty/menu-bar-layout-8.png)
+
+   ![menu-bar-layout-9](/guide/advanced/beauty/menu-bar-layout-9.png)
+
+9. 点击侧栏 `外观` > 调整为喜欢的样式 > 点击 `应用`：
+
+   ![menu-bar-layout-10](/guide/advanced/beauty/menu-bar-layout-10.png)
+
+10. 查看效果：
+
+    ![menu-bar-layout-11](/guide/advanced/beauty/menu-bar-layout-11.png)
+
+### 3-2. Dock 栏布局
+
+:::tip[提示]
+
+截至目前，Latte 尚未支持 KDE Plasma 6，所以该部分内容暂时折叠。
+
+:::
+
+<details>
+<summary>Latte 配置教程</summary>
+
+
+1. 为了实现 Dock 栏布局，需要安装 [Latte](https://github.com/KDE/latte-dock)<sup>extra / cn / aur</sup>：
+
+<Tabs>
+<TabItem label="extra">
+
+```bash
+sudo pacman -S latte-dock
+```
+
+</TabItem>
+<TabItem label="cn (git)">
+
+```bash
+sudo pacman -S latte-dock-git
+```
+
+</TabItem>
+<TabItem label="aur (git)">
+
+```bash
+yay -S aur/latte-dock-git
+```
+
+</TabItem>
+<TabItem label="Code">
+
+```bash
+latte-dock
+```
+
+</TabItem>
+</Tabs>
+
+</details>
+
+### 3-3. 调整细节
+
+1. 配置系统托盘，将不需要的项目隐藏：
+
+   ![detail-1](/guide/advanced/beauty/detail-1.png)
+
+2. 部分应用需要设置为对应的主题模式（暗色 / 亮色）：
+
+   ![detail-2](/guide/advanced/beauty/detail-2.png)
+
+## 4. 配置小组件
+
+### 4-1. 配置 Split Digital Clock
+
+1. 在 [Google Fonts](https://fonts.google.com/specimen/Pacifico) 上点击右上角的 `Download family` 下载 Pacifico 字体
+
+2. 解压后安装字体：
+
+   ![split-digital-clock-cfg-1](/guide/advanced/beauty/split-digital-clock-cfg-1.png)
+
+3. 将 Split Digital Clock 拖拽到桌面后配置：
+
+   - 更改 `Font Style` 为 `Pacifico`
+   - 勾选 `Show Date`
+   - 调整 `Color of text` 为 `#ffffff` 或合适颜色
+   - 调整小部件为合适大小
+
+   ![split-digital-clock-cfg-2](/guide/advanced/beauty/split-digital-clock-cfg-2.png)
+
+4. 查看效果：
+
+   ![split-digital-clock-cfg-3](/guide/advanced/beauty/split-digital-clock-cfg-3.png)

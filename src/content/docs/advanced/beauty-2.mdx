@@ -1,0 +1,174 @@
+---
+title: archlinux 系统美化（主题篇）
+description: archlinux 系统美化（主题篇）
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+
+
+> ### 🌺 爱美之心，人皆有之
+>
+> 美化这个话题是永恒的。有些人用 Linux 的原因就是一开始被美化后桌面的截图惊艳到了
+>
+> 这一小节将会介绍如何对 KDE 桌面环境进行美化。受限于篇幅，本小节分为上下篇
+
+## 1. 更改系统图标
+
+如果觉得默认的微风主题图标不能满足你的审美，那么可以下载新的图标主题。
+
+1. 安装图标主题：
+
+使用包管理器安装（推荐）
+
+     :::tip[提示]
+
+     推荐使用包管理器安装。
+
+     实际上所有能用包管理器安装的（无论是图标主题、全局主题还是小组件）**都应该用包管理器安装**。
+
+     这样做不仅可以简化安装步骤，还可以将这些东西纳入升级。
+
+     :::
+
+     1. 安装 [`tela-icon-theme`](https://github.com/vinceliuice/Tela-icon-theme)<sup>cn / aur</sup> 图标主题：
+
+<Tabs>
+<TabItem label="cn (git)">
+
+```bash
+sudo pacman -S tela-icon-theme-git
+```
+
+</TabItem>
+<TabItem label="aur (git)">
+
+```bash
+yay -S aur/tela-icon-theme-git
+```
+
+</TabItem>
+<TabItem label="aur">
+
+```bash
+yay -S aur/tela-icon-theme
+```
+
+</TabItem>
+</Tabs>
+
+     2. 在 `系统设置` > `外观` > `图标` 中选择并应用图标主题：
+
+:::tip[提示]
+
+若发现 SDDM 显示字体和图标过小，请参阅 [✨ DPI 设置](optional-cfg-1.md#✨-dpi-设置)。
+
+:::
+
+## 4. 设置欢迎屏幕主题
+
+登录界面后的欢迎屏幕也可以进行美化。
+
+1. 打开 `系统设置` > 点击侧栏 `外观` > `欢迎屏幕` > `获取新欢迎屏幕...`：
+
+   ![splashscreen-1](/guide/advanced/beauty/splashscreen-1.png)
+
+2. 搜索欢迎屏幕主题名 `Snowy Night Miku` 或喜欢的一套欢迎屏幕主题 > 点击 `安装`：
+
+   ![splashscreen-2](/guide/advanced/beauty/splashscreen-2.png)
+
+3. 选择刚刚下载好的欢迎屏幕主题 > 点击 `应用` 即可：
+
+   ![splashscreen-3](/guide/advanced/beauty/splashscreen-3.png)
+
+4. 注销，查看效果：
+
+   ![splashscreen-4](/guide/advanced/beauty/splashscreen-4.png)
+
+## 5. 更改全局主题
+
+:::tip[提示]
+
+若切换主题后，`Windows` 键不能呼出菜单，则需要重新配置快捷键：
+
+1. 在程序启动器（开始菜单）右键 > 点击 `配置程序启动器...`
+
+2. 在键盘快捷键中重新设置 `Windows` + `F1` 键，Windows 键会显示为 Meta 键。
+
+:::
+
+### 5-1. 设置窗口装饰
+
+在 _系统设置_ > _外观_ > _窗口装饰_ 中，获取新窗口装饰，搜索 layan，并应用即可。
+
+### 5-2. 配置 Kvantum Manager
+
+主题配合 Kvantum Manager 可以达到更好的效果。
+
+```bash
+sudo pacman -S kvantum
+```
+
+在[这里](https://www.pling.com/p/1325246/)下载 Layan 的 Kvantum 主题，并解压。打开 Kvantum Manager,选择主题并安装，接下来在`Change/Delete Theme`中选择 Layan,Use this theme。最后在系统设置，外观中的应用程序风格中选择 kvantum 即可。
+
+> 如果透明的效果没有显示，确保 KDE 的全局缩放比例为整数倍。或者尝试切换混成器中 openGL 的设置。
+
+## 6. 更改字体
+
+可以使用 [pacman](https://wiki.archlinuxcn.org/wiki/Pacman) 安装已启用的软件源中的字体和字体集。
+
+例如在之前[安装基础功能包](../rookie/desktop-env-and-app.md#_6-安装基础功能包)时我们使用了：
+
+```bash
+sudo pacman -S adobe-source-han-serif-cn-fonts wqy-zenhei
+sudo pacman -S noto-fonts noto-fonts-cjk noto-fonts-emoji noto-fonts-extra
+```
+
+所有可用的字体可以通过[查询包](https://wiki.archlinuxcn.org/wiki/Pacman#%E6%9F%A5%E8%AF%A2%E5%8C%85%E6%95%B0%E6%8D%AE%E5%BA%93)查找：
+
+```bash
+sudo pacman -Ss ttf | less
+```
+
+可以使用
+
+```bash
+fc-list | less
+```
+
+查看已安装的字体。
+
+安装好之后可进入<b>系统设置>文字和字体>字体</b>更改系统字体。
+
+![font-family.png](/guide/advanced/beauty/font-family.png)
+
+## 7. 引导界面美化
+
+### 7-1. 设置 GRUB 主题
+
+开机时有个漂亮的 GRUB 也是很舒服的。
+
+在[这里](https://www.pling.com/p/1482847/)下载 Distro 的 GRUB 主题并解压。接下来<b> `cd` 进解压出来的文件夹</b>，打开 konsole 输入
+
+```bash
+sudo cp -rf . /usr/share/grub/themes/Distro
+```
+
+以将主题放置在系统的 GRUB 默认文件夹内。
+
+接着编辑 `/etc/default/grub` 文件，找到 `#GRUB_THEME=` 一行，将前面的注释去掉，并指向主题的 `theme.txt` 文件。即
+
+```bash
+#GRUB_THEME=
+GRUB_THEME="/usr/share/grub/themes/Distro/theme.txt" #修改后
+```
+
+然后再在终端输入
+
+```bash
+grub-mkconfig -o /boot/grub/grub.cfg
+```
+
+更新 GRUB 即可。
+
+### 7-2. 设置 rEFind 主题

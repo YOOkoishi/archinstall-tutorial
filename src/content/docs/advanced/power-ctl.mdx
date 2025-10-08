@@ -1,0 +1,178 @@
+---
+title: 功耗控制
+description: 功耗控制
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+
+
+> ### ⚡️ 千山鸟飞绝，万径人踪灭
+>
+> 针对散热不好的设备或者续航能力不佳的笔记本，功耗控制显得非常必要
+
+## 使用 TLP 延长电池寿命及续航
+
+> 🔗 相关链接：
+>
+> 如有需要可参阅 [TLP 官方文档](https://linrunner.de/tlp/settings/index.html) 和 [ArchWiki 相关内容](<https://wiki.archlinux.org/title/TLP_(%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87)>)。
+
+多年来，Linux 在电池优化方面取得了很大进步，但仍然有一些可选步骤改善笔记本电脑的电池寿命并且延长续航。
+
+TLP 作为一款自由开源的高级电源管理工具提供开箱即用的默认配置。同时也可以高度定制化，以满足特定需求。
+
+### 安装与配置
+
+1. 安装 [TLP](https://linrunner.de/tlp/index.html)<sup>extra / aur</sup>、[`tlp-rdw`](https://archlinux.org/packages/extra/any/tlp-rdw/)<sup>extra / aur</sup> 以及可选安装图形界面 [TLPUI](https://github.com/d4nj1/TLPUI)<sup>aur</sup>：
+
+<Tabs>
+<TabItem label="extra">
+
+```bash
+sudo pacman -S tlp tlp-rdw
+```
+
+</TabItem>
+<TabItem label="aur (git)">
+
+```bash
+yay -S tlp-git tlp-rdw-git
+```
+
+</TabItem>
+<TabItem label="TLPUI (aur)">
+
+```bash
+yay -S tlpui
+```
+
+</TabItem>
+<TabItem label="TLPUI (git)">
+
+```bash
+yay -S tlpui-git
+```
+
+</TabItem>
+</Tabs>
+
+2. 启用 TLP 服务并屏蔽冲突服务：
+
+```bash
+sudo systemctl enable tlp.service
+sudo systemctl enable NetworkManager-dispatcher.service
+sudo systemctl mask systemd-rfkill.service # 屏蔽以下服务以避免冲突，确保 TLP 无线设备的开关选项可以正确运行
+sudo systemctl mask systemd-rfkill.socket
+```
+
+3. 启动 TLP：
+
+```bash
+sudo tlp start
+```tip[提示]
+
+若安装了 TLPUI 可在图形界面进行相关配置。语言可在菜单栏 `Language` 处更改：
+
+![tlpui](/guide/advanced/power-ctl/tlpui.png)
+
+:::
+
+### 使用 TLP 显示相关系统信息
+
+通过 TLP 相关命令也可查看系统信息：
+
+```bash
+sudo tlp-stat -b # 显示电池信息
+sudo tlp-stat -d # 显示磁盘信息
+sudo tlp-stat -e # 显示 PCI 设备信息
+sudo tlp-stat -g # 显示 GPU 信息
+sudo tlp-stat -p # 显示 CPU 信息
+tlp-stat -s # 显示系统数据信息 / 验证 TLP 服务运行状况
+```
+
+![tlp-2](/guide/advanced/power-ctl/tlp-2.png)
+
+## 电压下探
+
+> 🔗 相关链接：
+>
+> 如有需要可参阅 [ArchWiki 相关内容](https://wiki.archlinux.org/index.php/Undervolting_CPU)。
+
+对处理器的电压进行最大限度的下探，在挖掘 CPU 体质的极限的同时，起到既能降低发热，又能最大限度保持性能的效果。
+
+如果正常操作，降低电压**一般**不会损害 CPU，一般建议从 50 毫伏进行尝试，每次降压尝试多增加 10 毫伏。只要确保在降低电压前，系统中任务均被正确保存即可。
+
+:::tip[提示]
+
+以下方法**仅适用于 Intel 四代酷睿 ™ Haswell 及更新 CPU**。有关 AMD CPU 和 Intel 四代酷睿 ™ Haswell 之前的 CPU 请参考 [ArchWiki 相关内容](https://wiki.archlinux.org/index.php/Undervolting_CPU)。
+
+:::
+
+使用 [`intel-undervolt`](https://github.com/kitsunyan/intel-undervolt)<sup>extra / aur</sup> 即可降压。
+
+:::danger[警告]
+
+`intel-undervolt` 可能会损坏您的硬件，因为它使用了一些逆向工程得到的方法。
+
+使用它的风险自负。
+
+:::
+
+1. 安装 `intel-undervolt`：
+
+<Tabs>
+<TabItem label="extra">
+
+```bash
+sudo pacman -S intel-undervolt
+```
+
+</TabItem>
+<TabItem label="aur (git)">
+
+```bash
+yay -S intel-undervolt-git
+```
+
+</TabItem>
+</Tabs>
+
+2. 编辑配置文件：
+
+```bash
+sudo vim /etc/intel-undervolt.conf
+```
+
+3. 应用配置并验证：
+
+```bash
+sudo intel-undervolt apply # 应用配置
+sudo intel-undervolt read # 复查是否成功降压
+```
+
+4. 启用服务：
+
+```bash
+sudo systemctl enable --now intel-undervolt
+```
+
+5. 检查功率限制：
+
+```bash
+grep . /sys/class/powercap/intel-rapl/intel-rapl:0/* 2> /dev/null
+```
+
+输出示例：
+
+```bash {2}
+/sys/class/powercap/intel-rapl/intel-rapl:0/constraint_0_power_limit_uw:100000000
+/sys/class/powercap/intel-rapl/intel-rapl:0/enabled:1
+```
+
+:::tip[提示]
+
+此外，`intel-undervolt` 也可直接进行功率墙限制。
+
+如看到 `package power limit is locked`，则说明这台电脑不可更改功率墙。
+
+:::
