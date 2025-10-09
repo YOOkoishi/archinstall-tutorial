@@ -420,6 +420,7 @@ lsblk # 复查磁盘情况
 ```
 
 </TabItem>
+如果 archlinux 需要和 Windows 共存在一个硬盘上，需要通过 DiskGenius 或其他分区软件检查 EFI 分区容量不小于 256MB，如果小于，可能需要扩容（推荐，但可能不太好
 </Tabs>
 
 ![partition-13](/guide/rookie/basic-install_partition-13.png)
@@ -621,6 +622,17 @@ free -h # -h 选项会使输出以人类可读的单位显示
 ```
 
 ![mount_step-4](/guide/rookie/basic-install_mount-4.png)
+
+
+### 关于采用双 EFI 分区的双系统安装
+
+
+双 EFI 分区策略的时候， 需要将 Windows 的 EFI 分区 挂载到 Archlinux 的根目录下 ， 这样后续安装 GRUB 的时候才能被正确的识别到。
+```zsh
+mkdir /mnt/efi
+mount nvmexn1pn /mnt/efi # nvmexn1pn 是 Windows 的 EFI 文件
+```
+
 
 ## 9. 安装系统
 
