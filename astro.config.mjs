@@ -76,6 +76,7 @@ export default defineConfig({
                                 { label: '常见问题', slug: 'advanced/debug' },
                                 { label: '制作系统盘', slug: 'advanced/make-install-disk' },
                                 { label: 'Btrfs 相关', slug: 'advanced/btrfs' },
+                               // { label: '安全启动', slug: 'advanced/secure-boot'},
                             ],
                         },
                     ],
